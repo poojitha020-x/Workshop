@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Grid Front Page</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: #0f0f15;
+        color: #fff;
+    }
+
+    /* MAIN GRID LAYOUT */
+    .wrapper {
+        display: grid;
+        grid-template-rows: auto auto auto auto;
+        min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 30px 50px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        margin-left: 30px;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #4aa3ff;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        display: grid;
+        grid-template-areas:
+            "title"
+            "subtitle"
+            "cta";
+        justify-items: center;
+        text-align: center;
+        padding: 160px 40px;
+        background: linear-gradient(135deg, #1a1f29, #0f0f15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Floating gradient circles */
+    .hero::before,
+    .hero::after {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(circle, #0066ff55, transparent);
+        border-radius: 50%;
+        animation: float 8s infinite ease-in-out;
+    }
+
+    .hero::before {
+        top: -100px;
+        left: -100px;
+    }
+
+    .hero::after {
+        bottom: -120px;
+        right: -120px;
+        animation-delay: 2s;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(40px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .hero h1 {
+        grid-area: title;
+        font-size: 70px;
+        margin: 0;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        grid-area: subtitle;
+        font-size: 24px;
+        max-width: 700px;
+        opacity: 0.85;
+    }
+
+    .hero button {
+        grid-area: cta;
+        padding: 18px 40px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        background: #4aa3ff;
+        color: #fff;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(0,102,255,0.4);
+    }
+
+    .hero button:hover {
+        background: #1e8cff;
+        transform: translateY(-4px);
+    }
+
+    /* FEATURES SECTION */
+    .features {
+        padding: 80px 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+    }
+
+    .feature-box {
+        background: rgba(255,255,255,0.08);
+        padding: 40px;
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        transition: 0.4s;
+        text-align: center;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .feature-box h3 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .feature-box p {
+        font-size: 18px;
+        opacity: 0.85;
+    }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 40px;
+        background: rgba(255,255,255,0.05);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <header>
+        <h2 style="font-size: 30px;">My Complex Website</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Portfolio</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Experience the Future</h1>
+        <p>Where creativity meets technology — crafted with advanced CSS Grid, animations, and modern UI design.</p>
+        <button>Explore Now</button>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <h3>⚡ Ultra Fast</h3>
+            <p>Optimized performance with cutting‑edge web technologies.</p>
+        </div>
+        <div class="feature-box">
+            <h3>🔒 Highly Secure</h3>
+            <p>Built with modern security standards and best practices.</p>
+        </div>
+        <div class="feature-box">
+            <h3>🎨 Beautiful UI</h3>
+            <p>Stunning visuals powered by glassmorphism and gradients.</p>
+        </div>
+        <div class="feature-box">
+            <h3>📱 Fully Responsive</h3>
+            <p>Perfectly adapts to all screen sizes using CSS Grid.</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Complex Grid Website. All rights reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>
